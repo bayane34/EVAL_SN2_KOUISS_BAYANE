@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un auteur{% endblock %}
+
+{% block body %}
+    <h1>Modifier un auteur</h1>
+
+    {{ include('auteur/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+
+    {{ include('auteur/_delete_form.html.twig') }}
+
+    <a href="{{ path('app_auteur_index') }}">
+        ← Retour aux auteurs
+    </a>
+{% endblock %}

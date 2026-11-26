@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ auteur.prenom }} {{ auteur.nom }}{% endblock %}
+
+{% block body %}
+    <h1>{{ auteur.prenom }} {{ auteur.nom }}</h1>
+
+    <h2>Informations</h2>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Nom</th>
+                <td>{{ auteur.nom }}</td>
+            </tr>
+            <tr>
+                <th>Prénom</th>
+                <td>{{ auteur.prenom }}</td>
+            </tr>
+            <tr>
+                <th>Nombre de livres</th>
+                <td>{{ auteur.livres|length }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Livres de cet auteur</h2>
+
+    <ul>
+        {% for livre in auteur.livres %}
+            <li>
+                <a href="{{ path('app_livre_show', {'id': livre.id}) }}">
+                    {{ livre.titre }}
+                </a>
+            </li>
+        {% else %}
+            <li>Aucun livre enregistré.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ path('app_auteur_edit', {'id': auteur.id}) }}" class="btn">
+        Modifier
+    </a>
+
+    {{ include('auteur/_delete_form.html.twig') }}
+
+    <a href="{{ path('app_auteur_index') }}">← Retour aux auteurs</a>
+{% endblock %}

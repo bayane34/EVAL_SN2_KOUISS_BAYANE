@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Livres - Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+    <div class="page-header">
+        <div>
+            <h1>Mes livres</h1>
+            <p>Retrouvez et gérez votre collection de livres.</p>
+        </div>
+
+        <a href="{{ path('app_livre_new') }}" class="btn">
+            + Ajouter un livre
+        </a>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Auteur</th>
+                <th>Genre</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for livre in livres %}
+            <tr>
+                <td>{{ livre.titre }}</td>
+                <td>{{ livre.auteur.prenom }} {{ livre.auteur.nom }}</td>
+                <td>{{ livre.genre.nom }}</td>
+                <td>
+                    <a href="{{ path('app_livre_show', {'id': livre.id}) }}">
+                        Voir
+                    </a>
+
+                    <a href="{{ path('app_livre_edit', {'id': livre.id}) }}">
+                        Modifier
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4" class="empty">
+                    Aucun livre dans votre bibliothèque.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

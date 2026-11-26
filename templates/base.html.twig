@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Ma Bibliothèque{% endblock %}</title>
+
+        <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}{% endblock %}
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <a class="logo" href="{{ path('app_home') }}">
+                    Ma Bibliothèque
+                </a>
+
+                <ul>
+                    <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                    <li><a href="{{ path('app_livre_index') }}">Livres</a></li>
+                    <li><a href="{{ path('app_auteur_index') }}">Auteurs</a></li>
+                    <li><a href="{{ path('app_genre_index') }}">Genres</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            {% for message in app.flashes('error') %}
+            <div class="alert-error">
+                {{ message }}
+            </div>
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer>
+            <p>Ma Bibliothèque — 2026</p>
+        </footer>
+    </body>
+</html>

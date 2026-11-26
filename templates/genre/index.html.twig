@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Genres - Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+    <div class="page-header">
+        <div>
+            <h1>Mes genres</h1>
+            <p>Organisez vos livres par catégorie littéraire.</p>
+        </div>
+
+        <a href="{{ path('app_genre_new') }}" class="btn">
+            + Ajouter un genre
+        </a>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Genre</th>
+                <th>Nombre de livres</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for genre in genres %}
+            <tr>
+                <td>{{ genre.nom }}</td>
+                <td>{{ genre.livres|length }}</td>
+                <td>
+                    <a href="{{ path('app_genre_show', {'id': genre.id}) }}">
+                        Voir
+                    </a>
+
+                    <a href="{{ path('app_genre_edit', {'id': genre.id}) }}">
+                        Modifier
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3" class="empty">
+                    Aucun genre enregistré.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

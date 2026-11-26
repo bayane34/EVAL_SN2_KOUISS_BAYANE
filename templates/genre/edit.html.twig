@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un genre{% endblock %}
+
+{% block body %}
+    <h1>Modifier un genre</h1>
+
+    {{ include('genre/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+
+    {{ include('genre/_delete_form.html.twig') }}
+
+    <a href="{{ path('app_genre_index') }}">
+        ← Retour aux genres
+    </a>
+{% endblock %}

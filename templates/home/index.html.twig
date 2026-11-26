@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+<section class="hero">
+    <span class="subtitle">VOTRE ESPACE LITTÉRAIRE</span>
+
+    <h1>Bienvenue dans<br>votre bibliothèque.</h1>
+
+    <p>Retrouvez, organisez et gérez votre collection
+        de livres, d'auteurs et de genres.</p>
+
+    <a href="{{ path('app_livre_index') }}" class="btn">
+        Découvrir les livres
+    </a>
+</section>
+
+<section class="home-cards">
+
+    <a href="{{ path('app_livre_index') }}" class="home-card">
+        <h2>Livres</h2>
+        <p>Gérer votre collection de livres.</p>
+    </a>
+
+    <a href="{{ path('app_auteur_index') }}" class="home-card">
+        <h2>Auteurs</h2>
+        <p>Retrouver tous vos auteurs.</p>
+    </a>
+
+    <a href="{{ path('app_genre_index') }}" class="home-card">
+        <h2>Genres</h2>
+        <p>Organiser vos catégories littéraires.</p>
+    </a>
+
+</section>
+
+{% endblock %}
